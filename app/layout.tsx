@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ChristmasDecor } from "@/components/snowfall";
+import { PortfolioEntrance } from "@/components/portfolio-entrance";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -45,6 +46,7 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
+          <PortfolioEntrance />
           <ChristmasDecor />
           {children}
         </ThemeProvider>
