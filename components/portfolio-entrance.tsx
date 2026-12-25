@@ -5,9 +5,9 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const previews = [
-  { src: "/projects/Goalhyke.jpg", alt: "GoalHyke product design", className: "left-[8%] top-[29%] w-[34%] rotate-[-9deg]", delay: 0.9 },
-  { src: "/projects/Letsellify.jpg", alt: "Letsellify e-commerce design", className: "right-[8%] top-[24%] w-[35%] rotate-[8deg]", delay: 1.08 },
-  { src: "/projects/contrihub-3d-graphic.png", alt: "ContriHub fintech design", className: "left-[34%] top-[48%] w-[32%] rotate-[2deg]", delay: 1.25 },
+  { src: "/projects/Goalhyke.jpg", alt: "GoalHyke product design", className: "left-[8%] top-[29%] w-[34%] rotate-[-9deg]", delay: 1.3 },
+  { src: "/projects/Letsellify.jpg", alt: "Letsellify e-commerce design", className: "right-[8%] top-[24%] w-[35%] rotate-[8deg]", delay: 1.65 },
+  { src: "/projects/contrihub-3d-graphic.png", alt: "ContriHub fintech design", className: "left-[34%] top-[48%] w-[32%] rotate-[2deg]", delay: 2 },
 ];
 
 export function PortfolioEntrance() {
@@ -25,7 +25,7 @@ export function PortfolioEntrance() {
       // If storage is unavailable, the intro still plays for this visit.
     }
 
-    const timeout = window.setTimeout(() => setVisible(false), reduceMotion ? 450 : 3450);
+    const timeout = window.setTimeout(() => setVisible(false), reduceMotion ? 450 : 7600);
     return () => window.clearTimeout(timeout);
   }, [reduceMotion]);
 
@@ -35,7 +35,7 @@ export function PortfolioEntrance() {
         <motion.div
           className="pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-[#080808]"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.55, ease: [0.7, 0, 0.3, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.8, ease: [0.7, 0, 0.3, 1] } }}
           aria-hidden="true"
         >
           <div className="absolute inset-0 flex items-center justify-center">
@@ -48,7 +48,7 @@ export function PortfolioEntrance() {
                       className={`absolute ${preview.className} aspect-[4/3] overflow-hidden rounded-md border border-white/15 bg-[#151515] shadow-[0_24px_90px_rgba(0,0,0,0.65)]`}
                       initial={{ opacity: 0, y: 70, scale: 0.72, rotate: 0 }}
                       animate={{ opacity: [0, 1, 1], y: [70, 0, -10], scale: [0.72, 1, 1], rotate: preview.className.includes("rotate-[-9") ? -9 : preview.className.includes("rotate-[8") ? 8 : 2 }}
-                      transition={{ duration: 1.05, delay: preview.delay, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 1.7, delay: preview.delay, ease: [0.16, 1, 0.3, 1] }}
                     >
                       <Image src={preview.src} alt={preview.alt} fill sizes="(max-width: 768px) 38vw, 30vw" className="object-cover" priority />
                     </motion.div>
@@ -61,7 +61,7 @@ export function PortfolioEntrance() {
                 style={{ transformStyle: "preserve-3d", backfaceVisibility: "hidden" }}
                 initial={{ rotateY: 0 }}
                 animate={{ rotateY: reduceMotion ? 0 : -108 }}
-                transition={{ duration: 1.35, delay: reduceMotion ? 0 : 1.05, ease: [0.7, 0, 0.25, 1] }}
+                transition={{ duration: 2.4, delay: reduceMotion ? 0 : 1.4, ease: [0.7, 0, 0.25, 1] }}
               >
                 <div className="absolute inset-y-0 right-5 w-px bg-white/10 sm:right-8" />
                 <div className="absolute right-5 top-1/2 h-12 w-1 -translate-y-1/2 rounded-full bg-gradient-to-b from-[#d7c6a1] to-[#756447] shadow-[0_0_18px_rgba(215,198,161,0.25)] sm:right-8" />
@@ -82,7 +82,7 @@ export function PortfolioEntrance() {
                 className="absolute inset-0 z-30 flex flex-col items-center justify-center text-center"
                 initial={{ opacity: 1 }}
                 animate={{ opacity: reduceMotion ? 0 : [1, 1, 0], y: reduceMotion ? -8 : [0, 0, -14] }}
-                transition={{ duration: 1.15, delay: reduceMotion ? 0 : 0.65, ease: "easeInOut" }}
+                transition={{ duration: 1.8, delay: reduceMotion ? 0 : 1, ease: "easeInOut" }}
               >
                 <span className="mb-3 text-[10px] font-medium uppercase tracking-[0.42em] text-[#c8b895] sm:text-xs">Oluwatosin Adesoro</span>
                 <span className="font-heading text-3xl tracking-tight text-white sm:text-5xl">A world of ideas.</span>
