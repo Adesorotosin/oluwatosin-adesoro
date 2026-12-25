@@ -4,15 +4,23 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const previews = [
-  { src: "/projects/Goalhyke.jpg", alt: "GoalHyke product design", className: "left-[8%] top-[29%] w-[34%] rotate-[-9deg]", delay: 1.3 },
-  { src: "/projects/Letsellify.jpg", alt: "Letsellify e-commerce design", className: "right-[8%] top-[24%] w-[35%] rotate-[8deg]", delay: 1.65 },
-  { src: "/projects/contrihub-3d-graphic.png", alt: "ContriHub fintech design", className: "left-[34%] top-[48%] w-[32%] rotate-[2deg]", delay: 2 },
+const projects = [
+  { src: "/projects/Goalhyke.jpg", alt: "GoalHyke product design", name: "GoalHyke", category: "Product design" },
+  { src: "/projects/Letsellify.jpg", alt: "Letsellify e-commerce design", name: "Letsellify", category: "E-commerce experience" },
+  { src: "/projects/contrihub-3d-graphic.png", alt: "ContriHub fintech design", name: "ContriHub", category: "Fintech experience" },
 ];
+
+const DOOR_OPEN_DURATION = 2400;
+const DOOR_OPEN_DELAY = 1400;
+const SHOWCASE_DURATION = 6600;
+const SHOWCASE_START = DOOR_OPEN_DELAY + DOOR_OPEN_DURATION;
 
 export function PortfolioEntrance() {
   const [visible, setVisible] = useState(true);
+  const [progress, setProgress] = useState(0);
   const reduceMotion = useReducedMotion();
+  const activeProject = Math.min(projects.length - 1, Math.floor((progress / 100) * projects.length));
+  const project = projects[activeProject];
 
   useEffect(() => {
     try {
@@ -25,8 +33,29 @@ export function PortfolioEntrance() {
       // If storage is unavailable, the intro still plays for this visit.
     }
 
-    const timeout = window.setTimeout(() => setVisible(false), reduceMotion ? 450 : 7600);
-    return () => window.clearTimeout(timeout);
+    if (reduceMotion) {
+      const timeout = window.setTimeout(() => setVisible(false), 450);
+      return () => window.clearTimeout(timeout);
+    }
+
+    const start = window.setTimeout(() => {
+      const startedAt = Date.now();
+      const interval = window.setInterval(() => {
+        const nextProgress = Math.min(100, ((Date.now() - startedAt) / SHOWCASE_DURATION) * 100);
+        setProgress(nextProgress);
+        if (nextProgress >= 100) window.clearInterval(interval);
+      }, 40);
+    }, SHOWCASE_START);
+
+    const finish = window.setTimeout(
+      () => setVisible(false),
+      SHOWCASE_START + SHOWCASE_DURATION + 850,
+    );
+
+    return () => {
+      window.clearTimeout(start);
+      window.clearTimeout(finish);
+    };
   }, [reduceMotion]);
 
   return (
@@ -35,24 +64,46 @@ export function PortfolioEntrance() {
         <motion.div
           className="pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-[#080808]"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.8, ease: [0.7, 0, 0.3, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.85, ease: [0.7, 0, 0.3, 1] } }}
           aria-hidden="true"
         >
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="relative h-full w-full [perspective:1800px]">
               {!reduceMotion && (
-                <div className="absolute inset-0 z-10">
-                  {previews.map((preview) => (
-                    <motion.div
-                      key={preview.src}
-                      className={`absolute ${preview.className} aspect-[4/3] overflow-hidden rounded-md border border-white/15 bg-[#151515] shadow-[0_24px_90px_rgba(0,0,0,0.65)]`}
-                      initial={{ opacity: 0, y: 70, scale: 0.72, rotate: 0 }}
-                      animate={{ opacity: [0, 1, 1], y: [70, 0, -10], scale: [0.72, 1, 1], rotate: preview.className.includes("rotate-[-9") ? -9 : preview.className.includes("rotate-[8") ? 8 : 2 }}
-                      transition={{ duration: 1.7, delay: preview.delay, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                      <Image src={preview.src} alt={preview.alt} fill sizes="(max-width: 768px) 38vw, 30vw" className="object-cover" priority />
-                    </motion.div>
-                  ))}
+                <div className="absolute inset-0 z-10 flex items-center justify-center px-6 pb-12 pt-16 sm:px-12">
+                  <div className="w-full max-w-3xl">
+                    <div className="relative mx-auto aspect-[16/9] w-full max-h-[58vh] overflow-hidden rounded-lg border border-white/15 bg-[#151515] shadow-[0_24px_90px_rgba(0,0,0,0.65)]">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={project.src}
+                          className="absolute inset-0"
+                          initial={{ opacity: 0, scale: 1.045, x: 28 }}
+                          animate={{ opacity: 1, scale: 1, x: 0 }}
+                          exit={{ opacity: 0, scale: 0.97, x: -24 }}
+                          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                          <Image src={project.src} alt={project.alt} fill sizes="(max-width: 768px) 90vw, 760px" className="object-cover" priority />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/10" />
+                          <div className="absolute bottom-5 left-5 text-left sm:bottom-8 sm:left-8">
+                            <p className="text-[9px] uppercase tracking-[0.3em] text-white/60 sm:text-[10px]">{project.category}</p>
+                            <h2 className="mt-1 font-heading text-2xl text-white sm:text-4xl">{project.name}</h2>
+                          </div>
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+
+                    <div className="mx-auto mt-7 flex w-full max-w-xl items-center gap-4 sm:mt-9">
+                      <div className="h-[2px] flex-1 overflow-hidden bg-white/15">
+                        <motion.div className="h-full bg-[#c8b895]" style={{ width: `${progress}%` }} />
+                      </div>
+                      <span className="w-12 text-right font-mono text-sm tabular-nums text-[#c8b895] sm:text-base">
+                        {Math.round(progress)}%
+                      </span>
+                    </div>
+                    <p className="mt-3 text-center text-[9px] uppercase tracking-[0.32em] text-white/45 sm:text-[10px]">
+                      A glimpse of what I create
+                    </p>
+                  </div>
                 </div>
               )}
 
@@ -61,7 +112,7 @@ export function PortfolioEntrance() {
                 style={{ transformStyle: "preserve-3d", backfaceVisibility: "hidden" }}
                 initial={{ rotateY: 0 }}
                 animate={{ rotateY: reduceMotion ? 0 : -108 }}
-                transition={{ duration: 2.4, delay: reduceMotion ? 0 : 1.4, ease: [0.7, 0, 0.25, 1] }}
+                transition={{ duration: DOOR_OPEN_DURATION / 1000, delay: reduceMotion ? 0 : DOOR_OPEN_DELAY / 1000, ease: [0.7, 0, 0.25, 1] }}
               >
                 <div className="absolute inset-y-0 right-5 w-px bg-white/10 sm:right-8" />
                 <div className="absolute right-5 top-1/2 h-12 w-1 -translate-y-1/2 rounded-full bg-gradient-to-b from-[#d7c6a1] to-[#756447] shadow-[0_0_18px_rgba(215,198,161,0.25)] sm:right-8" />
@@ -72,7 +123,7 @@ export function PortfolioEntrance() {
                 style={{ transformStyle: "preserve-3d", backfaceVisibility: "hidden" }}
                 initial={{ rotateY: 0 }}
                 animate={{ rotateY: reduceMotion ? 0 : 108 }}
-                transition={{ duration: 1.35, delay: reduceMotion ? 0 : 1.05, ease: [0.7, 0, 0.25, 1] }}
+                transition={{ duration: DOOR_OPEN_DURATION / 1000, delay: reduceMotion ? 0 : DOOR_OPEN_DELAY / 1000, ease: [0.7, 0, 0.25, 1] }}
               >
                 <div className="absolute inset-y-0 left-5 w-px bg-white/10 sm:left-8" />
                 <div className="absolute left-5 top-1/2 h-12 w-1 -translate-y-1/2 rounded-full bg-gradient-to-b from-[#d7c6a1] to-[#756447] shadow-[0_0_18px_rgba(215,198,161,0.25)] sm:left-8" />
