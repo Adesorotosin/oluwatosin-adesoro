@@ -38,12 +38,13 @@ export function PortfolioEntrance() {
       return () => window.clearTimeout(timeout);
     }
 
+    let progressInterval: number | undefined;
     const start = window.setTimeout(() => {
       const startedAt = Date.now();
-      const interval = window.setInterval(() => {
+      progressInterval = window.setInterval(() => {
         const nextProgress = Math.min(100, ((Date.now() - startedAt) / SHOWCASE_DURATION) * 100);
         setProgress(nextProgress);
-        if (nextProgress >= 100) window.clearInterval(interval);
+        if (nextProgress >= 100 && progressInterval !== undefined) window.clearInterval(progressInterval);
       }, 40);
     }, SHOWCASE_START);
 
@@ -55,6 +56,7 @@ export function PortfolioEntrance() {
     return () => {
       window.clearTimeout(start);
       window.clearTimeout(finish);
+      if (progressInterval !== undefined) window.clearInterval(progressInterval);
     };
   }, [reduceMotion]);
 
