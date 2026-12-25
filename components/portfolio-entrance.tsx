@@ -19,8 +19,6 @@ export function PortfolioEntrance() {
   const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
   const reduceMotion = useReducedMotion();
-  const activeProject = Math.min(projects.length - 1, Math.floor((progress / 100) * projects.length));
-  const project = projects[activeProject];
 
   useEffect(() => {
     try {
@@ -72,40 +70,63 @@ export function PortfolioEntrance() {
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="relative h-full w-full [perspective:1800px]">
               {!reduceMotion && (
-                <div className="absolute inset-0 z-10 flex items-center justify-center px-6 pb-12 pt-16 sm:px-12">
-                  <div className="w-full max-w-3xl">
-                    <div className="relative mx-auto aspect-[16/9] w-full max-h-[58vh] overflow-hidden rounded-lg border border-white/15 bg-[#151515] shadow-[0_24px_90px_rgba(0,0,0,0.65)]">
-                      <AnimatePresence mode="wait">
-                        <motion.div
-                          key={project.src}
-                          className="absolute inset-0"
-                          initial={{ opacity: 0, scale: 1.045, x: 28 }}
-                          animate={{ opacity: 1, scale: 1, x: 0 }}
-                          exit={{ opacity: 0, scale: 0.97, x: -24 }}
-                          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                        >
-                          <Image src={project.src} alt={project.alt} fill sizes="(max-width: 768px) 90vw, 760px" className="object-cover" priority />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/10" />
-                          <div className="absolute bottom-5 left-5 text-left sm:bottom-8 sm:left-8">
-                            <p className="text-[9px] uppercase tracking-[0.3em] text-white/60 sm:text-[10px]">{project.category}</p>
-                            <h2 className="mt-1 font-heading text-2xl text-white sm:text-4xl">{project.name}</h2>
-                          </div>
-                        </motion.div>
-                      </AnimatePresence>
-                    </div>
+                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-4 pt-12">
+                  <div className="relative flex w-full max-w-[560px] items-center justify-center">
+                    <div className="relative aspect-square w-[min(88vw,560px)]">
+                      <div className="absolute inset-[9%] rounded-full border border-white/[0.08]" />
+                      <div className="absolute inset-[22%] rounded-full border border-white/[0.06]" />
 
-                    <div className="mx-auto mt-7 flex w-full max-w-xl items-center gap-4 sm:mt-9">
-                      <div className="h-[2px] flex-1 overflow-hidden bg-white/15">
-                        <motion.div className="h-full bg-[#c8b895]" style={{ width: `${progress}%` }} />
+                      <motion.div
+                        className="absolute inset-0"
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 8.4, ease: "linear", repeat: Infinity }}
+                      >
+                        {projects.map((item, index) => (
+                          <div
+                            key={item.src}
+                            className="absolute left-1/2 top-1/2"
+                            style={{
+                              transform: `rotate(${index * 120}deg) translateY(-clamp(90px, 23vw, 160px))`,
+                            }}
+                          >
+                            <div
+                              className="relative h-[156px] w-[88px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[1.35rem] border border-white/30 bg-[#171717] p-[4px] shadow-[0_18px_55px_rgba(0,0,0,0.55)] sm:h-[228px] sm:w-[128px] sm:rounded-[1.8rem] sm:p-[5px]"
+                              style={{ transform: `rotate(-${index * 120}deg)` }}
+                            >
+                              <div className="relative h-full w-full overflow-hidden rounded-[1rem] bg-[#222] sm:rounded-[1.35rem]">
+                                <Image
+                                  src={item.src}
+                                  alt={item.alt}
+                                  fill
+                                  sizes="(max-width: 640px) 88px, 128px"
+                                  className="object-cover"
+                                  priority
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/10" />
+                                <div className="absolute inset-x-1 bottom-2 text-center sm:bottom-3">
+                                  <p className="text-[7px] font-medium uppercase tracking-[0.12em] text-white/65 sm:text-[9px]">{item.category}</p>
+                                  <p className="mt-0.5 text-[10px] font-semibold text-white sm:text-sm">{item.name}</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </motion.div>
+
+                      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                        <span className="font-heading text-[3.25rem] font-bold leading-none tracking-[-0.075em] text-white sm:text-7xl">
+                          {Math.round(progress)}%
+                        </span>
+                        <span className="mt-2 text-[8px] font-medium uppercase tracking-[0.28em] text-[#c8b895] sm:mt-3 sm:text-[10px]">
+                          Selected work
+                        </span>
                       </div>
-                      <span className="w-12 text-right font-mono text-sm tabular-nums text-[#c8b895] sm:text-base">
-                        {Math.round(progress)}%
-                      </span>
                     </div>
-                    <p className="mt-3 text-center text-[9px] uppercase tracking-[0.32em] text-white/45 sm:text-[10px]">
-                      A glimpse of what I create
-                    </p>
                   </div>
+
+                  <p className="mt-1 text-center text-[9px] uppercase tracking-[0.3em] text-white/40 sm:mt-2 sm:text-[10px]">
+                    A glimpse of what I create
+                  </p>
                 </div>
               )}
 
